@@ -14,9 +14,8 @@ jobs:
         run: kubectl get pods -A
       - name: Build image
         run: |
-          export SHELL=/bin/bash
-          eval $(minikube -p minikube docker-env)
           docker build -f ./Dockerfile -t devopshint/node-app:latest .
+          minikube image load devopshint/node-app:latest
           echo -n "verifying images:"
           docker images
       - name: Deploy to minikube
